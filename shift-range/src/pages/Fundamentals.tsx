@@ -61,11 +61,15 @@ export function Fundamentals() {
   return (
     <div className="app-shell">
       <section className="section">
-        <p className="section__eyebrow">Fundamentals package</p>
+        <p className="section__eyebrow">Practice drills</p>
         <h1 className="section__title">Start from zero if you need to</h1>
         <p className="section__lede">
-          Do not worry if you have never heard “container,” “pipeline,” or “IAM.” The starter path
-          uses plain language first—then you climb into DevSecOps building blocks.
+          Prefer reading first? Open the{' '}
+          <Link to="/explainers" style={{ color: 'var(--teal-700)', fontWeight: 700 }}>
+            Explainers
+          </Link>{' '}
+          for segmented lessons. These drills check that the ideas stuck—then you climb into builder
+          and Range work.
         </p>
 
         <div className="progress-strip">

@@ -6,6 +6,7 @@ import {
   scenarios,
   starterScenarios,
 } from '../data/scenarios'
+import { explainersSorted } from '../data/explainers'
 import { glossary } from '../data/glossary'
 import { useProgress } from '../hooks/useProgress'
 
@@ -29,15 +30,15 @@ export function Home() {
           <div className="hero__brand">Shift Range</div>
           <h1 className="hero__headline">Learn DevSecOps by breaking pipelines safely.</h1>
           <p className="hero__support">
-            Never heard “container”? Start there. Plain-language fundamentals first, then DevSecOps
-            decision drills when the words make sense.
+            Never heard “container” or “EC2”? Start with Explainers—plain segmented lessons—then
+            practice with drills when the words make sense.
           </p>
           <div className="hero__actions">
-            <Link className="btn btn-primary" to={`/play/${continueId}`}>
-              {completed ? 'Continue training' : 'Start: What is a container?'}
+            <Link className="btn btn-primary" to="/explainers">
+              {completed ? 'Continue via explainers' : 'Read the explainers'}
             </Link>
-            <Link className="btn btn-secondary" to="/fundamentals">
-              Beginner path
+            <Link className="btn btn-secondary" to={`/play/${continueId}`}>
+              {completed ? 'Continue a drill' : 'Or start: What is a container?'}
             </Link>
           </div>
         </div>
@@ -58,25 +59,26 @@ export function Home() {
           </div>
 
           <p className="section__eyebrow">Learning path</p>
-          <h2 className="section__title">Zero → words → judgment.</h2>
+          <h2 className="section__title">Explain → practice → decide.</h2>
           <p className="section__lede">
-            Absolute beginners start with containers and deploys. Then building blocks. Then Range
-            pressure drills.
+            Read segmented explainers first. Then starter drills. Then builder tools. Then Range
+            pressure.
           </p>
           <div className="how-grid">
             <div className="how-step">
               <div className="how-step__num">01</div>
-              <h3>Starter basics</h3>
+              <h3>Explainers</h3>
               <p>
-                {starterScenarios.length} plain-language drills ({starterDone} cleared) — container,
-                deploy, pipeline, AWS, EC2/Lambda, DevSecOps.
+                {explainersSorted.length} beginner chapters covering software, containers, pipelines,
+                AWS building blocks, testing, secrets, and gates.
               </p>
             </div>
             <div className="how-step">
               <div className="how-step__num">02</div>
-              <h3>Building blocks</h3>
+              <h3>Starter + builder drills</h3>
               <p>
-                {builderScenarios.length} how-it-works drills + {glossary.length} glossary terms.
+                {starterScenarios.length} starter ({starterDone} cleared) and {builderScenarios.length}{' '}
+                builder drills · {glossary.length} glossary terms.
               </p>
             </div>
             <div className="how-step">
@@ -99,13 +101,53 @@ export function Home() {
           >
             <div>
               <p className="section__eyebrow">Start here</p>
+              <h2 className="section__title">Explainers</h2>
+              <p className="section__lede">
+                Comprehensive beginner chapters—read in order, then try the matching drill.
+              </p>
+            </div>
+            <Link className="btn btn-ghost" to="/explainers">
+              Open explainers
+            </Link>
+          </div>
+          <ol className="explainer-index" style={{ marginBottom: '2rem' }}>
+            {explainersSorted.map((chapter) => (
+              <li key={chapter.id}>
+                <Link to={`/explainers/${chapter.id}`} className="explainer-index__card">
+                  <div className="explainer-index__num">
+                    {String(chapter.order).padStart(2, '0')}
+                  </div>
+                  <div>
+                    <div className="explainer-index__meta">
+                      <span>{chapter.minutes}</span>
+                      <span>{chapter.tags.join(' · ')}</span>
+                    </div>
+                    <h3 style={{ fontSize: '1.15rem', marginBottom: '0.25rem' }}>{chapter.title}</h3>
+                    <p>{chapter.subtitle}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ol>
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              flexWrap: 'wrap',
+              alignItems: 'end',
+            }}
+          >
+            <div>
+              <p className="section__eyebrow">Then practice</p>
               <h2 className="section__title">Absolute beginner drills</h2>
               <p className="section__lede">
-                If “container” is new, begin with step 1—no prior cloud experience required.
+                After reading, check yourself—no prior cloud experience required.
               </p>
             </div>
             <Link className="btn btn-ghost" to="/fundamentals">
-              Full beginner path
+              Full drill path
             </Link>
           </div>
           <div className="scenario-grid">
