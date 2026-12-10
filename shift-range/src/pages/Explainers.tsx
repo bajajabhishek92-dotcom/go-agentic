@@ -105,6 +105,34 @@ export function ExplainerChapterPage() {
                 ))}
               </ul>
             )}
+            {block.steps && (
+              <div className="explainer-steps">
+                <h3>Do this</h3>
+                <ol>
+                  {block.steps.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ol>
+              </div>
+            )}
+            {block.example && (
+              <div className="explainer-example">
+                <h3>{block.example.title}</h3>
+                <pre>
+                  <code>{block.example.code}</code>
+                </pre>
+              </div>
+            )}
+            {block.checklist && (
+              <div className="explainer-checklist">
+                <h3>Done when</h3>
+                <ul>
+                  {block.checklist.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {block.callout && <aside className="explainer-callout">{block.callout}</aside>}
           </section>
         ))}

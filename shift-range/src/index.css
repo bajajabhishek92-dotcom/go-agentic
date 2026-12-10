@@ -884,6 +884,69 @@ p {
   line-height: 1.45;
 }
 
+.explainer-steps,
+.explainer-checklist,
+.explainer-example {
+  margin: 0.75rem 0 0.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(243, 247, 245, 0.9);
+}
+
+.explainer-steps h3,
+.explainer-checklist h3,
+.explainer-example h3 {
+  margin-bottom: 0.45rem;
+}
+
+.explainer-steps ol,
+.explainer-checklist ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.explainer-steps li,
+.explainer-checklist li {
+  margin-bottom: 0.4rem;
+}
+
+.explainer-checklist ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.explainer-checklist li {
+  position: relative;
+  padding-left: 1.55rem;
+}
+
+.explainer-checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid var(--teal-700);
+  border-radius: 4px;
+}
+
+.explainer-example pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  background: #14201f;
+  color: #e7efeb;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.explainer-example code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 .explainer-related {
   margin-top: 1.25rem;
 }
