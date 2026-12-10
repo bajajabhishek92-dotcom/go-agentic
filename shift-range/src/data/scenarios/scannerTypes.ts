@@ -4,6 +4,7 @@ export const scannerTypesScenario: Scenario = {
   id: 'how-scanners-differ',
   order: 102,
   track: 'fundamentals',
+  level: 'builder',
   title: 'How Scanners Differ',
   shortTitle: 'Scanner Types',
   duration: '8 min',

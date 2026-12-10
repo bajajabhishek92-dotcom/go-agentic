@@ -4,6 +4,7 @@ export const shiftLeftScenario: Scenario = {
   id: 'shift-left-sprint',
   order: 1,
   track: 'range',
+  level: 'operator',
   title: 'Shift-Left Sprint',
   shortTitle: 'Shift Left',
   duration: '8 min',

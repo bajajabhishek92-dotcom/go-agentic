@@ -191,10 +191,10 @@ export function Play() {
                   <p key={choice.id} style={{ marginBottom: resolved.length > 1 ? '0.65rem' : 0 }}>
                     <strong>
                       {choice.consequence === 'strong'
-                        ? 'Strong call. '
+                        ? 'Good thinking. '
                         : choice.consequence === 'mixed'
-                          ? 'Mixed outcome. '
-                          : 'Weak call. '}
+                          ? 'Partly right. '
+                          : 'Not quite. '}
                     </strong>
                     {choice.feedback}
                   </p>

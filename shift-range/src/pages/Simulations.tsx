@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import {
-  fundamentalScenarios,
+  builderScenarios,
   MAX_SCORE_BY_SCENARIO,
   rangeScenarios,
+  starterScenarios,
 } from '../data/scenarios'
 import type { Scenario } from '../data/types'
 import { useProgress } from '../hooks/useProgress'
@@ -63,21 +64,25 @@ export function Simulations() {
         <p className="section__eyebrow">All drills</p>
         <h1 className="section__title">Simulations</h1>
         <p className="section__lede">
-          Fundamentals teach how the machinery works. Range drills put you under delivery pressure
-          with consequences and debriefs.
+          Absolute beginners start with “what is a container?” Builders learn the machinery. Range
+          drills add delivery pressure.
         </p>
         <div style={{ marginBottom: '1.25rem', display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
           <Link className="btn btn-ghost" to="/fundamentals">
-            Fundamentals package
+            Beginner path
           </Link>
           <button type="button" className="btn btn-ghost" onClick={resetProgress}>
             Reset local progress
           </button>
         </div>
 
-        <h2 style={{ fontSize: '1.35rem', marginBottom: '0.75rem' }}>Fundamentals</h2>
-        <p className="section__lede">How pipelines, scanners, secrets, and gates actually work.</p>
-        <ScenarioList items={fundamentalScenarios} />
+        <h2 style={{ fontSize: '1.35rem', marginBottom: '0.75rem' }}>Starter — absolute beginner</h2>
+        <p className="section__lede">Plain language before acronyms.</p>
+        <ScenarioList items={starterScenarios} />
+
+        <h2 style={{ fontSize: '1.35rem', margin: '2rem 0 0.75rem' }}>Builder — how it works</h2>
+        <p className="section__lede">Pipelines, scanners, secrets, gates, AWS controls.</p>
+        <ScenarioList items={builderScenarios} />
 
         <h2 style={{ fontSize: '1.35rem', margin: '2rem 0 0.75rem' }}>Range drills</h2>
         <p className="section__lede">Decision scenarios with blast-radius tradeoffs.</p>

@@ -4,6 +4,7 @@ export const awsCloudScenario: Scenario = {
   id: 'how-aws-controls-fit',
   order: 105,
   track: 'fundamentals',
+  level: 'builder',
   title: 'How AWS Controls Fit',
   shortTitle: 'AWS Cloud',
   duration: '9 min',

@@ -4,6 +4,7 @@ export const supplyChainScenario: Scenario = {
   id: 'supply-chain-runtime',
   order: 5,
   track: 'range',
+  level: 'operator',
   title: 'Supply Chain & Runtime',
   shortTitle: 'Supply Chain',
   duration: '11 min',

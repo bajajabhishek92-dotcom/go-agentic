@@ -4,8 +4,11 @@ Interactive DevSecOps learning lab.
 
 ## Packages
 
-- **Fundamentals** — how-it-works simulations (pipeline flow, scanner types, secrets path, policy gates) plus a full term glossary.
-- **Range drills** — decision scenarios for shift-left design, secrets response, SCA/SAST/DAST triage, container & IaC gates, and supply-chain/runtime incidents.
+- **Starter (absolute beginner)** — what is a container, app/deploy, pipeline, AWS basics, DevSecOps simply.
+- **Builder fundamentals** — how pipelines, scanners, secrets, gates, and AWS controls work.
+- **Range drills** — decision scenarios under delivery pressure.
+- **Glossary** — Basics terms first, then full DevSecOps + AWS catalog.
+
 
 ## Run locally
 

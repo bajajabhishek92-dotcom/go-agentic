@@ -4,6 +4,7 @@ export const policyGateScenario: Scenario = {
   id: 'how-policy-gates-decide',
   order: 104,
   track: 'fundamentals',
+  level: 'builder',
   title: 'How Policy Gates Decide',
   shortTitle: 'Policy Gates',
   duration: '8 min',

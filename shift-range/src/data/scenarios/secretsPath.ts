@@ -4,6 +4,7 @@ export const secretsPathScenario: Scenario = {
   id: 'how-secrets-move',
   order: 103,
   track: 'fundamentals',
+  level: 'builder',
   title: 'How Secrets Move',
   shortTitle: 'Secrets Path',
   duration: '8 min',

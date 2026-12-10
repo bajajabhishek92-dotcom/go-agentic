@@ -4,6 +4,7 @@ export const pipelineFlowScenario: Scenario = {
   id: 'how-pipeline-flows',
   order: 101,
   track: 'fundamentals',
+  level: 'builder',
   title: 'How a Pipeline Flows',
   shortTitle: 'Pipeline Flow',
   duration: '7 min',

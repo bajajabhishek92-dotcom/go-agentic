@@ -1,16 +1,26 @@
-import type { Scenario, ScenarioTrack } from '../types'
-import { shiftLeftScenario } from './shiftLeft'
-import { secretsScenario } from './secrets'
-import { scanTriageScenario } from './scanTriage'
-import { containerIacScenario } from './containerIac'
-import { supplyChainScenario } from './supplyChain'
+import type { Scenario, ScenarioLevel, ScenarioTrack } from '../types'
+import { whatIsContainerScenario } from './whatIsContainer'
+import { whatIsAppDeployScenario } from './whatIsAppDeploy'
+import { whatIsPipelineScenario } from './whatIsPipeline'
+import { whatIsAwsBasicsScenario } from './whatIsAwsBasics'
+import { whatIsDevSecOpsScenario } from './whatIsDevSecOps'
 import { pipelineFlowScenario } from './pipelineFlow'
 import { scannerTypesScenario } from './scannerTypes'
 import { secretsPathScenario } from './secretsPath'
 import { policyGateScenario } from './policyGate'
 import { awsCloudScenario } from './awsCloud'
+import { shiftLeftScenario } from './shiftLeft'
+import { secretsScenario } from './secrets'
+import { scanTriageScenario } from './scanTriage'
+import { containerIacScenario } from './containerIac'
+import { supplyChainScenario } from './supplyChain'
 
 export const scenarios: Scenario[] = [
+  whatIsContainerScenario,
+  whatIsAppDeployScenario,
+  whatIsPipelineScenario,
+  whatIsAwsBasicsScenario,
+  whatIsDevSecOpsScenario,
   pipelineFlowScenario,
   scannerTypesScenario,
   secretsPathScenario,
@@ -31,8 +41,14 @@ export function scenariosByTrack(track: ScenarioTrack): Scenario[] {
   return scenarios.filter((s) => s.track === track)
 }
 
+export function scenariosByLevel(level: ScenarioLevel): Scenario[] {
+  return scenarios.filter((s) => s.level === level)
+}
+
 export const fundamentalScenarios = scenariosByTrack('fundamentals')
 export const rangeScenarios = scenariosByTrack('range')
+export const starterScenarios = scenariosByLevel('starter')
+export const builderScenarios = scenariosByLevel('builder')
 
 export const MAX_SCORE_BY_SCENARIO: Record<string, number> = Object.fromEntries(
   scenarios.map((scenario) => {

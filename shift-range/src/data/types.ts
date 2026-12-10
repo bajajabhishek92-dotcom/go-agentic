@@ -33,15 +33,18 @@ export interface ScenarioDebrief {
 }
 
 export type ScenarioTrack = 'fundamentals' | 'range'
+export type ScenarioLevel = 'starter' | 'builder' | 'operator'
 
 export interface Scenario {
   id: string
   order: number
   track: ScenarioTrack
+  /** starter = absolute beginner (e.g. “what is a container”) */
+  level: ScenarioLevel
   title: string
   shortTitle: string
   duration: string
-  difficulty: 'Intro' | 'Core' | 'Advanced'
+  difficulty: 'Starter' | 'Intro' | 'Core' | 'Advanced'
   blurb: string
   objectives: string[]
   themes: string[]

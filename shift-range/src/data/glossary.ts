@@ -2,6 +2,123 @@ import type { GlossaryTerm } from './types'
 
 export const glossary: GlossaryTerm[] = [
   {
+    id: 'application',
+    term: 'Application (App)',
+    category: 'Basics',
+    definition:
+      'A software program people use—like a website, mobile backend, or API. It is made of code that runs on a computer.',
+    whyItMatters:
+      'DevSecOps is about shipping apps safely. If “app” is fuzzy, every later term will feel abstract.',
+  },
+  {
+    id: 'server',
+    term: 'Server',
+    category: 'Basics',
+    definition:
+      'A computer (physical or virtual) that runs your app and answers requests from users over the network.',
+    whyItMatters:
+      'Security often means “who can talk to this server” and “what is allowed to run on it.”',
+  },
+  {
+    id: 'code-repo',
+    term: 'Code Repository (Repo)',
+    category: 'Basics',
+    definition:
+      'The shared folder of your project’s source code, usually in Git (GitHub, GitLab, etc.), with history of every change.',
+    whyItMatters:
+      'Almost every DevSecOps check starts when someone changes code in the repo.',
+  },
+  {
+    id: 'commit-pr',
+    term: 'Commit / Pull Request',
+    category: 'Basics',
+    definition:
+      'A commit is a saved change. A pull request (PR) asks teammates to review your commits before they join the main branch.',
+    whyItMatters:
+      'Security reviews and automated scans usually run on PRs—before bad code is shared widely.',
+  },
+  {
+    id: 'deploy',
+    term: 'Deploy',
+    category: 'Basics',
+    definition:
+      'Taking a built version of your app and putting it onto servers (or cloud services) where real users can reach it.',
+    whyItMatters:
+      'Deploy is the moment risk becomes real for customers—gates exist to slow down unsafe deploys.',
+  },
+  {
+    id: 'container',
+    term: 'Container',
+    category: 'Basics',
+    definition:
+      'A lightweight, packaged way to run an app with its files and settings bundled together—like a shipping container for software. It shares the host’s OS kernel but keeps the app isolated from other apps.',
+    whyItMatters:
+      'Most modern cloud apps ship as containers. You cannot secure “image scanning” until this idea is clear.',
+  },
+  {
+    id: 'container-image',
+    term: 'Container Image',
+    category: 'Basics',
+    definition:
+      'The template/blueprint for a container—the frozen package of app + libraries. You build an image once, then run many containers from it.',
+    whyItMatters:
+      'Security scanners check the image for known bad software before you run it.',
+  },
+  {
+    id: 'dockerfile',
+    term: 'Dockerfile',
+    category: 'Basics',
+    definition:
+      'A short recipe file that says how to build a container image (base OS, copy code, install packages, start command).',
+    whyItMatters:
+      'Unsafe Dockerfiles (running as root, old base images) create insecure containers.',
+  },
+  {
+    id: 'virtual-machine',
+    term: 'Virtual Machine (VM)',
+    category: 'Basics',
+    definition:
+      'A full pretend computer running on real hardware, with its own operating system. Heavier than a container.',
+    whyItMatters:
+      'Containers are not VMs: containers package an app; VMs package a whole OS. People mix them up constantly.',
+  },
+  {
+    id: 'cloud',
+    term: 'Cloud',
+    category: 'Basics',
+    definition:
+      'Renting computers, storage, and networks from a provider (like Amazon Web Services) instead of buying your own data center.',
+    whyItMatters:
+      'Cloud makes shipping fast—and makes misconfiguration (public storage, open firewalls) equally fast.',
+  },
+  {
+    id: 'aws-account-basics',
+    term: 'AWS Account',
+    category: 'Basics',
+    definition:
+      'Your billed “workspace” in Amazon Web Services. Resources you create (servers, storage, roles) live inside an account.',
+    whyItMatters:
+      'Permissions and bills are scoped to accounts. Most AWS security starts with “who can do what in this account?”',
+  },
+  {
+    id: 'region-az',
+    term: 'Region / Availability Zone',
+    category: 'Basics',
+    definition:
+      'A Region is a geographic AWS area (e.g., Singapore). Availability Zones are separate data centers inside a Region.',
+    whyItMatters:
+      'You choose where data lives and how resilient an app is to one data center failing.',
+  },
+  {
+    id: 'vulnerability-basics',
+    term: 'Vulnerability',
+    category: 'Basics',
+    definition:
+      'A weakness in software or configuration that an attacker could abuse—like an unlocked window.',
+    whyItMatters:
+      'DevSecOps is largely “find weaknesses early, fix or block them before customers are exposed.”',
+  },
+  {
     id: 'devsecops',
     term: 'DevSecOps',
     category: 'Culture',

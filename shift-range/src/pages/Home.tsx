@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import {
-  fundamentalScenarios,
+  builderScenarios,
   MAX_SCORE_BY_SCENARIO,
   rangeScenarios,
   scenarios,
+  starterScenarios,
 } from '../data/scenarios'
 import { glossary } from '../data/glossary'
 import { useProgress } from '../hooks/useProgress'
@@ -13,7 +14,12 @@ export function Home() {
   const completed = progress.completed.length
   const total = scenarios.length
   const pct = Math.round((completed / total) * 100)
-  const continueId = progress.lastPlayed ?? fundamentalScenarios[0]?.id ?? scenarios[0].id
+  const continueId =
+    progress.lastPlayed ??
+    starterScenarios.find((s) => !progress.completed.includes(s.id))?.id ??
+    starterScenarios[0]?.id ??
+    scenarios[0].id
+  const starterDone = starterScenarios.filter((s) => progress.completed.includes(s.id)).length
 
   return (
     <>
@@ -23,15 +29,15 @@ export function Home() {
           <div className="hero__brand">Shift Range</div>
           <h1 className="hero__headline">Learn DevSecOps by breaking pipelines safely.</h1>
           <p className="hero__support">
-            Fundamentals for how the pieces work, then Range drills for shift-left gates, secrets,
-            SCA/SAST/DAST triage, image &amp; IaC policy, and supply-chain response.
+            Never heard “container”? Start there. Plain-language fundamentals first, then DevSecOps
+            decision drills when the words make sense.
           </p>
           <div className="hero__actions">
             <Link className="btn btn-primary" to={`/play/${continueId}`}>
-              {completed ? 'Continue training' : 'Enter the range'}
+              {completed ? 'Continue training' : 'Start: What is a container?'}
             </Link>
             <Link className="btn btn-secondary" to="/fundamentals">
-              Fundamentals package
+              Beginner path
             </Link>
           </div>
         </div>
@@ -52,29 +58,31 @@ export function Home() {
           </div>
 
           <p className="section__eyebrow">Learning path</p>
-          <h2 className="section__title">Fundamentals first. Then the Range.</h2>
+          <h2 className="section__title">Zero → words → judgment.</h2>
           <p className="section__lede">
-            Build vocabulary and mental models, then practice high-pressure decisions with
-            consequences and debriefs.
+            Absolute beginners start with containers and deploys. Then building blocks. Then Range
+            pressure drills.
           </p>
           <div className="how-grid">
             <div className="how-step">
               <div className="how-step__num">01</div>
-              <h3>Learn the machinery</h3>
+              <h3>Starter basics</h3>
               <p>
-                {fundamentalScenarios.length} how-it-works drills plus {glossary.length} glossary
-                terms.
+                {starterScenarios.length} plain-language drills ({starterDone} cleared) — container,
+                app/deploy, pipeline, AWS, DevSecOps.
               </p>
             </div>
             <div className="how-step">
               <div className="how-step__num">02</div>
-              <h3>Make the call</h3>
-              <p>{rangeScenarios.length} Range scenarios under delivery pressure and real tradeoffs.</p>
+              <h3>Building blocks</h3>
+              <p>
+                {builderScenarios.length} how-it-works drills + {glossary.length} glossary terms.
+              </p>
             </div>
             <div className="how-step">
               <div className="how-step__num">03</div>
-              <h3>Lock the learning</h3>
-              <p>See consequences, skim the debrief, and jump related glossary terms.</p>
+              <h3>Range judgment</h3>
+              <p>{rangeScenarios.length} decision scenarios with consequences and debriefs.</p>
             </div>
           </div>
         </section>
@@ -90,18 +98,18 @@ export function Home() {
             }}
           >
             <div>
-              <p className="section__eyebrow">Fundamentals package</p>
-              <h2 className="section__title">How things work</h2>
+              <p className="section__eyebrow">Start here</p>
+              <h2 className="section__title">Absolute beginner drills</h2>
               <p className="section__lede">
-                Pipelines, scanner types, secret paths, and policy gates—interactive, not slides.
+                If “container” is new, begin with step 1—no prior cloud experience required.
               </p>
             </div>
             <Link className="btn btn-ghost" to="/fundamentals">
-              Open package
+              Full beginner path
             </Link>
           </div>
           <div className="scenario-grid">
-            {fundamentalScenarios.map((scenario, index) => {
+            {starterScenarios.map((scenario, index) => {
               const done = progress.completed.includes(scenario.id)
               const best = progress.bestScores[scenario.id]
               const max = MAX_SCORE_BY_SCENARIO[scenario.id]
@@ -127,7 +135,9 @@ export function Home() {
                       <span className="pill">Open</span>
                     )}
                   </div>
-                  <h3>{scenario.title}</h3>
+                  <h3>
+                    {index + 1}. {scenario.title}
+                  </h3>
                   <p>{scenario.blurb}</p>
                   {typeof best === 'number' && (
                     <small style={{ color: 'var(--ink-soft)', fontWeight: 600 }}>

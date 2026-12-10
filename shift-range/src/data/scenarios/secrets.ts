@@ -4,6 +4,7 @@ export const secretsScenario: Scenario = {
   id: 'secrets-sprawl',
   order: 2,
   track: 'range',
+  level: 'operator',
   title: 'Secrets in the Wild',
   shortTitle: 'Secrets',
   duration: '9 min',

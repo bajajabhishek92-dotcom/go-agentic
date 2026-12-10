@@ -4,6 +4,7 @@ export const scanTriageScenario: Scenario = {
   id: 'finding-triage',
   order: 3,
   track: 'range',
+  level: 'operator',
   title: 'Finding Triage Desk',
   shortTitle: 'Triage',
   duration: '10 min',
