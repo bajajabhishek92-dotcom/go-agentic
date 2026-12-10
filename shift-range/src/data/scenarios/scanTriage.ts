@@ -3,6 +3,7 @@ import type { Scenario } from '../types'
 export const scanTriageScenario: Scenario = {
   id: 'finding-triage',
   order: 3,
+  track: 'range',
   title: 'Finding Triage Desk',
   shortTitle: 'Triage',
   duration: '10 min',

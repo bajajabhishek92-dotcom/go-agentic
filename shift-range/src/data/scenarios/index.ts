@@ -1,11 +1,19 @@
-import type { Scenario } from '../types'
+import type { Scenario, ScenarioTrack } from '../types'
 import { shiftLeftScenario } from './shiftLeft'
 import { secretsScenario } from './secrets'
 import { scanTriageScenario } from './scanTriage'
 import { containerIacScenario } from './containerIac'
 import { supplyChainScenario } from './supplyChain'
+import { pipelineFlowScenario } from './pipelineFlow'
+import { scannerTypesScenario } from './scannerTypes'
+import { secretsPathScenario } from './secretsPath'
+import { policyGateScenario } from './policyGate'
 
 export const scenarios: Scenario[] = [
+  pipelineFlowScenario,
+  scannerTypesScenario,
+  secretsPathScenario,
+  policyGateScenario,
   shiftLeftScenario,
   secretsScenario,
   scanTriageScenario,
@@ -16,6 +24,13 @@ export const scenarios: Scenario[] = [
 export function getScenario(id: string): Scenario | undefined {
   return scenarios.find((s) => s.id === id)
 }
+
+export function scenariosByTrack(track: ScenarioTrack): Scenario[] {
+  return scenarios.filter((s) => s.track === track)
+}
+
+export const fundamentalScenarios = scenariosByTrack('fundamentals')
+export const rangeScenarios = scenariosByTrack('range')
 
 export const MAX_SCORE_BY_SCENARIO: Record<string, number> = Object.fromEntries(
   scenarios.map((scenario) => {

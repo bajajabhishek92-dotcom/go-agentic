@@ -24,6 +24,7 @@ export function Layout() {
             <NavLink to="/" end>
               Home
             </NavLink>
+            <NavLink to="/fundamentals">Fundamentals</NavLink>
             <NavLink to="/simulations">Simulations</NavLink>
             <NavLink to="/glossary">Glossary</NavLink>
           </nav>

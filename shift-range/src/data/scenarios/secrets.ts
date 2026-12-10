@@ -3,6 +3,7 @@ import type { Scenario } from '../types'
 export const secretsScenario: Scenario = {
   id: 'secrets-sprawl',
   order: 2,
+  track: 'range',
   title: 'Secrets in the Wild',
   shortTitle: 'Secrets',
   duration: '9 min',

@@ -32,9 +32,12 @@ export interface ScenarioDebrief {
   relatedConcepts: string[]
 }
 
+export type ScenarioTrack = 'fundamentals' | 'range'
+
 export interface Scenario {
   id: string
   order: number
+  track: ScenarioTrack
   title: string
   shortTitle: string
   duration: string

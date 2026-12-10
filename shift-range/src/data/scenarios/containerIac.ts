@@ -3,6 +3,7 @@ import type { Scenario } from '../types'
 export const containerIacScenario: Scenario = {
   id: 'image-iac-gates',
   order: 4,
+  track: 'range',
   title: 'Image & IaC Gates',
   shortTitle: 'Image + IaC',
   duration: '10 min',
