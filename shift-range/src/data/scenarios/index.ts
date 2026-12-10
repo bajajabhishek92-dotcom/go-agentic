@@ -8,12 +8,14 @@ import { pipelineFlowScenario } from './pipelineFlow'
 import { scannerTypesScenario } from './scannerTypes'
 import { secretsPathScenario } from './secretsPath'
 import { policyGateScenario } from './policyGate'
+import { awsCloudScenario } from './awsCloud'
 
 export const scenarios: Scenario[] = [
   pipelineFlowScenario,
   scannerTypesScenario,
   secretsPathScenario,
   policyGateScenario,
+  awsCloudScenario,
   shiftLeftScenario,
   secretsScenario,
   scanTriageScenario,

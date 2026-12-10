@@ -316,6 +316,249 @@ export const glossary: GlossaryTerm[] = [
     whyItMatters:
       'Silent “we’ll fix later” is not acceptance—it is unmanaged debt.',
   },
+  {
+    id: 'aws-shared-responsibility',
+    term: 'AWS Shared Responsibility Model',
+    category: 'AWS',
+    definition:
+      'AWS secures the cloud (hardware, regions, hypervisor); you secure what you put in the cloud (data, identity, apps, configs).',
+    whyItMatters:
+      'Misunderstanding the split is why teams assume “AWS is secure” while leaving public buckets and open IAM open.',
+  },
+  {
+    id: 'aws-iam',
+    term: 'IAM (Identity and Access Management)',
+    category: 'AWS',
+    definition:
+      'AWS service for users, roles, groups, and policies that control who can call which APIs on which resources.',
+    whyItMatters:
+      'Almost every cloud breach path eventually abuses an over-privileged identity.',
+  },
+  {
+    id: 'aws-iam-role',
+    term: 'IAM Role / AssumeRole',
+    category: 'AWS',
+    definition:
+      'An identity workloads or people temporarily assume (often via STS) instead of embedding long-lived access keys.',
+    whyItMatters:
+      'Roles + short-lived credentials beat static keys in CI, EC2, and Lambda.',
+  },
+  {
+    id: 'aws-sts',
+    term: 'STS (Security Token Service)',
+    category: 'AWS',
+    definition:
+      'Issues temporary security credentials for assumed roles and federated identities.',
+    whyItMatters:
+      'STS is the mechanism behind OIDC-to-AWS federation from GitHub Actions and similar CI.',
+  },
+  {
+    id: 'aws-scp',
+    term: 'SCP (Service Control Policy)',
+    category: 'AWS',
+    definition:
+      'Organization-level guardrails that limit what accounts in AWS Organizations can do, even for account admins.',
+    whyItMatters:
+      'SCPs enforce baseline “cannot create public S3 / cannot leave us-east-1” style policy at scale.',
+  },
+  {
+    id: 'aws-s3',
+    term: 'Amazon S3',
+    category: 'AWS',
+    definition:
+      'Object storage. Security hinges on bucket policies, Block Public Access, encryption, and least-privilege principals.',
+    whyItMatters:
+      'Public or mis-shared buckets remain a top cloud data-exposure pattern.',
+  },
+  {
+    id: 'aws-kms',
+    term: 'AWS KMS',
+    category: 'AWS',
+    definition:
+      'Managed encryption key service used to protect data at rest across S3, EBS, RDS, Secrets Manager, and more.',
+    whyItMatters:
+      'Encryption without key policy hygiene still allows the wrong principal to decrypt.',
+  },
+  {
+    id: 'aws-secrets-manager',
+    term: 'AWS Secrets Manager',
+    category: 'AWS',
+    definition:
+      'Stores and rotates secrets (DB passwords, API keys) with IAM-controlled retrieval—not plaintext in env files.',
+    whyItMatters:
+      'Central rotation and audit beat copied `.env` secrets across laptops and pipelines.',
+  },
+  {
+    id: 'aws-ssm-parameter',
+    term: 'SSM Parameter Store',
+    category: 'AWS',
+    definition:
+      'Stores configuration and optional SecureString parameters; often paired with KMS for sensitive values.',
+    whyItMatters:
+      'A lightweight alternative/complement to Secrets Manager for config and some secrets.',
+  },
+  {
+    id: 'aws-vpc',
+    term: 'VPC / Subnets / NACLs',
+    category: 'AWS',
+    definition:
+      'Virtual network isolation: subnets, route tables, and network ACLs that define where traffic can flow.',
+    whyItMatters:
+      'Flat “everything private is trusted” VPCs collapse under lateral movement.',
+  },
+  {
+    id: 'aws-security-group',
+    term: 'Security Group',
+    category: 'AWS',
+    definition:
+      'Stateful virtual firewall rules attached to ENIs/instances/load balancers controlling allowed traffic.',
+    whyItMatters:
+      '0.0.0.0/0 to SSH/RDP/DB ports is a classic IaC and console misconfig.',
+  },
+  {
+    id: 'aws-cloudtrail',
+    term: 'AWS CloudTrail',
+    category: 'AWS',
+    definition:
+      'Records AWS API activity for audit, forensics, and detection pipelines.',
+    whyItMatters:
+      'Without Trail (and log integrity), you cannot reconstruct who changed IAM or opened a bucket.',
+  },
+  {
+    id: 'aws-guardduty',
+    term: 'Amazon GuardDuty',
+    category: 'AWS',
+    definition:
+      'Threat detection service that analyzes CloudTrail, VPC Flow Logs, and DNS for suspicious activity.',
+    whyItMatters:
+      'Catches credential theft, crypto-mining, and unusual API patterns after prevention fails.',
+  },
+  {
+    id: 'aws-security-hub',
+    term: 'AWS Security Hub',
+    category: 'AWS',
+    definition:
+      'Aggregates findings from GuardDuty, Inspector, Macie, Config, and partners into a prioritized view.',
+    whyItMatters:
+      'One queue beats ten vendor consoles when you are triaging cloud risk.',
+  },
+  {
+    id: 'aws-config',
+    term: 'AWS Config',
+    category: 'AWS',
+    definition:
+      'Records resource configuration history and evaluates compliance rules (e.g., encryption required).',
+    whyItMatters:
+      'Turns “was this bucket ever public?” into an answerable question.',
+  },
+  {
+    id: 'aws-inspector',
+    term: 'Amazon Inspector',
+    category: 'AWS',
+    definition:
+      'Vulnerability scanning for EC2, container images (ECR), and Lambda functions.',
+    whyItMatters:
+      'Cloud-native counterpart to image/host CVE scanning in a DevSecOps pipeline.',
+  },
+  {
+    id: 'aws-macie',
+    term: 'Amazon Macie',
+    category: 'AWS',
+    definition:
+      'Discovers and reports sensitive data (PII, credentials) in S3 using ML and pattern matching.',
+    whyItMatters:
+      'Helps find secrets and regulated data sitting in the wrong buckets.',
+  },
+  {
+    id: 'aws-waf',
+    term: 'AWS WAF',
+    category: 'AWS',
+    definition:
+      'Web application firewall for CloudFront/ALB/API Gateway that filters common web exploits and bots.',
+    whyItMatters:
+      'Useful compensating control—but not a substitute for fixing broken authz in code.',
+  },
+  {
+    id: 'aws-ecr',
+    term: 'Amazon ECR',
+    category: 'AWS',
+    definition:
+      'Managed container registry with image scanning, IAM auth, and lifecycle policies.',
+    whyItMatters:
+      'Where CI pushes images—scan and sign here before EKS/ECS pulls.',
+  },
+  {
+    id: 'aws-eks',
+    term: 'Amazon EKS',
+    category: 'AWS',
+    definition:
+      'Managed Kubernetes. Security spans IAM/IRSA, pod security, network policies, and admission controls.',
+    whyItMatters:
+      'Cluster misconfig (privileged pods, wild IRSA) turns one workload into account-wide access.',
+  },
+  {
+    id: 'aws-irsa',
+    term: 'IRSA (IAM Roles for Service Accounts)',
+    category: 'AWS',
+    definition:
+      'Lets Kubernetes pods assume IAM roles via service-account OIDC—no node instance-role overreach.',
+    whyItMatters:
+      'Stops every pod on a node from inheriting the same powerful instance profile.',
+  },
+  {
+    id: 'aws-lambda',
+    term: 'AWS Lambda',
+    category: 'AWS',
+    definition:
+      'Serverless functions with execution roles, VPC options, and package/image supply-chain concerns.',
+    whyItMatters:
+      'Over-privileged execution roles and vulnerable dependencies are common Lambda risks.',
+  },
+  {
+    id: 'aws-cloudformation',
+    term: 'CloudFormation / CDK',
+    category: 'AWS',
+    definition:
+      'AWS-native IaC (templates or CDK apps) that define infrastructure as reviewable code.',
+    whyItMatters:
+      'Same IaC security rules apply: scan for public exposure, wild IAM, and missing encryption.',
+  },
+  {
+    id: 'aws-access-analyzer',
+    term: 'IAM Access Analyzer',
+    category: 'AWS',
+    definition:
+      'Detects resources shared outside your account/org and helps refine unused permissions.',
+    whyItMatters:
+      'Surfaces accidental cross-account shares before attackers do.',
+  },
+  {
+    id: 'aws-cognito',
+    term: 'Amazon Cognito',
+    category: 'AWS',
+    definition:
+      'User pools and identity pools for app authentication and authorization federation.',
+    whyItMatters:
+      'Misconfigured app clients and callback URLs create account-takeover paths.',
+  },
+  {
+    id: 'aws-alb',
+    term: 'ALB / ELB',
+    category: 'AWS',
+    definition:
+      'Load balancers that terminate TLS and route traffic; often sit with WAF and security groups.',
+    whyItMatters:
+      'TLS policy, listener rules, and SG attachment mistakes expose services unintentionally.',
+  },
+  {
+    id: 'aws-mfa',
+    term: 'MFA (Multi-Factor Authentication)',
+    category: 'AWS',
+    definition:
+      'Extra authentication factor for IAM users and human console access; enforce via policy.',
+    whyItMatters:
+      'Stolen passwords alone should not equal root-equivalent cloud control.',
+  },
 ]
 
 export const glossaryCategories = [
