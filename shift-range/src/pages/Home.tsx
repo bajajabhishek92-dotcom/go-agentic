@@ -69,7 +69,7 @@ export function Home() {
               <h3>Starter basics</h3>
               <p>
                 {starterScenarios.length} plain-language drills ({starterDone} cleared) — container,
-                app/deploy, pipeline, AWS, DevSecOps.
+                deploy, pipeline, AWS, EC2/Lambda, DevSecOps.
               </p>
             </div>
             <div className="how-step">

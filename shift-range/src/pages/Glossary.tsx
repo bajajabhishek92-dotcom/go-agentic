@@ -45,7 +45,7 @@ export function Glossary() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="e.g. SAST, IAM, GuardDuty, SBOM…"
+            placeholder="e.g. EC2, Lambda, container, IAM…"
             style={{
               padding: '0.75rem 0.9rem',
               borderRadius: 12,

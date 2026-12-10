@@ -110,6 +110,78 @@ export const glossary: GlossaryTerm[] = [
       'You choose where data lives and how resilient an app is to one data center failing.',
   },
   {
+    id: 'ec2-basics',
+    term: 'EC2 (Elastic Compute Cloud)',
+    category: 'Basics',
+    definition:
+      'Rent a virtual computer in AWS (a VM). You choose size, operating system, and usually keep it running while your app needs it.',
+    whyItMatters:
+      'EC2 is the classic “server in the cloud.” If you leave its doors (security groups) open, attackers will knock.',
+  },
+  {
+    id: 'lambda-basics',
+    term: 'Lambda',
+    category: 'Basics',
+    definition:
+      'Run a small piece of code when something happens (an upload, an API call, a schedule)—without managing a full always-on server yourself.',
+    whyItMatters:
+      'Serverless is still software with permissions and vulnerabilities; you secure the function’s role and its dependencies.',
+  },
+  {
+    id: 's3-basics',
+    term: 'S3 (bucket storage) — simple view',
+    category: 'Basics',
+    definition:
+      'Online file storage organized in “buckets.” Good for backups, images, logs, and static website files.',
+    whyItMatters:
+      'A public bucket is like a shared folder open to the internet—one of the most common beginner mistakes.',
+  },
+  {
+    id: 'rds-basics',
+    term: 'RDS (managed database)',
+    category: 'Basics',
+    definition:
+      'A managed database service (MySQL, Postgres, etc.) where AWS handles a lot of the database server operations for you.',
+    whyItMatters:
+      'Databases hold the crown jewels—access rules and encryption matter even when AWS manages patches.',
+  },
+  {
+    id: 'ecs-basics',
+    term: 'ECS / Fargate',
+    category: 'Basics',
+    definition:
+      'AWS services that run containers for you. ECS orchestrates containers; Fargate is a mode where you do not manage the underlying servers.',
+    whyItMatters:
+      'Once you know containers, ECS/Fargate is a common place those containers run in AWS.',
+  },
+  {
+    id: 'api-gateway-basics',
+    term: 'API Gateway',
+    category: 'Basics',
+    definition:
+      'A front door for APIs: it receives HTTPS requests from the internet and forwards them to Lambda, containers, or other backends.',
+    whyItMatters:
+      'It is a common place to attach auth, throttling, and WAF—bad config here exposes your backend.',
+  },
+  {
+    id: 'cloudwatch-basics',
+    term: 'CloudWatch',
+    category: 'Basics',
+    definition:
+      'AWS logging and monitoring: metrics, logs, and alarms so you can see if something is broken or weird.',
+    whyItMatters:
+      'You cannot secure or operate what you cannot see. Logs also must not print secrets.',
+  },
+  {
+    id: 'elb-basics',
+    term: 'Load Balancer (ALB/ELB) — simple view',
+    category: 'Basics',
+    definition:
+      'A traffic director that spreads user requests across multiple servers or containers so one machine is not overwhelmed.',
+    whyItMatters:
+      'It often terminates HTTPS and sits with security groups—misconfig can expose the wrong ports.',
+  },
+  {
     id: 'vulnerability-basics',
     term: 'Vulnerability',
     category: 'Basics',

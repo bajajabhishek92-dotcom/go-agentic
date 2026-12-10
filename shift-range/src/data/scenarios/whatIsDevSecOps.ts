@@ -2,7 +2,7 @@ import type { Scenario } from '../types'
 
 export const whatIsDevSecOpsScenario: Scenario = {
   id: 'what-is-devsecops-simple',
-  order: 5,
+  order: 6,
   track: 'fundamentals',
   level: 'starter',
   title: 'What Is DevSecOps (Simply)?',

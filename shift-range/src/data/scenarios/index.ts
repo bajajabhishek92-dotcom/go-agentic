@@ -3,6 +3,7 @@ import { whatIsContainerScenario } from './whatIsContainer'
 import { whatIsAppDeployScenario } from './whatIsAppDeploy'
 import { whatIsPipelineScenario } from './whatIsPipeline'
 import { whatIsAwsBasicsScenario } from './whatIsAwsBasics'
+import { whatIsAwsServicesScenario } from './whatIsAwsServices'
 import { whatIsDevSecOpsScenario } from './whatIsDevSecOps'
 import { pipelineFlowScenario } from './pipelineFlow'
 import { scannerTypesScenario } from './scannerTypes'
@@ -20,6 +21,7 @@ export const scenarios: Scenario[] = [
   whatIsAppDeployScenario,
   whatIsPipelineScenario,
   whatIsAwsBasicsScenario,
+  whatIsAwsServicesScenario,
   whatIsDevSecOpsScenario,
   pipelineFlowScenario,
   scannerTypesScenario,
